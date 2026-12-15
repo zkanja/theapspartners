@@ -405,6 +405,103 @@ a { color: inherit; }
 .tier p { margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); }
 .tier.t-hi { border-top: 2px solid var(--accent); }
 
+/* ─── ARITHMETIC (cost calculator) ─────────────────── */
+.calc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 80px);
+  align-items: start;
+}
+@media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+.calc-inputs { margin-top: 40px; display: grid; gap: 28px; }
+.calc-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.calc-field output {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-primary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.calc-field input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin-top: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.calc-field input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--hairline); }
+.calc-field input[type="range"]::-moz-range-track { height: 1px; background: var(--hairline); }
+.calc-field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  margin-top: -7px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.calc-field input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.calc-out {
+  background: var(--bg-primary);
+  border: 1px solid var(--hairline-soft);
+  border-top: 2px solid var(--accent);
+  padding: clamp(26px, 4vw, 44px);
+}
+.calc-total {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(46px, 6vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.calc-lines { margin-top: 28px; }
+.calc-line {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.calc-line .k {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding-top: 3px;
+}
+.calc-line.hl { color: var(--text-primary); }
+.calc-line.hl .k { color: var(--accent); }
+.calc-note { margin: 6px 0 26px; font-size: 12.5px; line-height: 1.6; color: var(--text-tertiary); }
+
 /* ─── EVIDENCE (metrics) ───────────────────────────── */
 .evidence {
   background: var(--bg-secondary);

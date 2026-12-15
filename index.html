@@ -429,11 +429,52 @@
   </div>
 </section>
 
+<!-- ─── ARITHMETIC ───────────────────────────────────── -->
+<section class="section evidence" id="arithmetic">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="h-section">§ 08 · The arithmetic</span>
+      <span class="mono-tag">What a plan nobody trusts costs you</span>
+    </div>
+    <div class="calc-grid reveal">
+      <div>
+        <h2 class="h-1">Price the <span class="ital">doubt.</span></h2>
+        <p class="lede" style="margin-top:24px">Planner time spent reconciling, re-running and explaining numbers is the visible part of the bill. Set the three figures to your own team — the sum is yours, not a benchmark.</p>
+        <div class="calc-inputs">
+          <div class="calc-field">
+            <label for="c-planners">Planners working in the plan <output id="c-planners-o" for="c-planners">8</output></label>
+            <input id="c-planners" type="range" min="1" max="60" step="1" value="8">
+          </div>
+          <div class="calc-field">
+            <label for="c-hours">Hours per planner, per week, spent doubting the numbers <output id="c-hours-o" for="c-hours">5 h</output></label>
+            <input id="c-hours" type="range" min="1" max="20" step="1" value="5">
+          </div>
+          <div class="calc-field">
+            <label for="c-rate">Loaded cost of one planner-day <output id="c-rate-o" for="c-rate">€550</output></label>
+            <input id="c-rate" type="range" min="250" max="1200" step="25" value="550">
+          </div>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="mono-tag">Per year, on firefighting alone</div>
+        <div class="calc-total" id="c-total">€126,500</div>
+        <div class="calc-lines">
+          <div class="calc-line"><span class="k">Time</span><span id="c-days">230 planner-days a year</span></div>
+          <div class="calc-line"><span class="k">Equals</span><span id="c-fte">1.0 full-time planner who never plans</span></div>
+          <div class="calc-line hl"><span class="k">Break-even</span><span id="c-even">A Standard Design Review (€11,000) pays for itself if it gives back 9% of that time.</span></div>
+        </div>
+        <p class="calc-note">Arithmetic: planners × hours × 46 working weeks ÷ 8-hour day × day cost. Excludes what a wrong plan costs in stock, service and escalations.</p>
+        <button class="btn btn-primary" type="button" id="c-send">Send these numbers with your symptom</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ─── CONTACT ──────────────────────────────────────── -->
 <section class="section contact" id="contact">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="h-section">§ 08 · Contact</span>
+      <span class="h-section">§ 09 · Contact</span>
       <span class="mono-tag">Direct line · No intermediary</span>
     </div>
     <div class="contact-grid">

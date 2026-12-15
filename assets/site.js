@@ -278,4 +278,44 @@
         ' (Europe/Paris).\n\nContext:\n\n— sent from theapspartners');
     setStatus(bStatus, 'Email drafted with the slot pre-filled.', 'ok');
   });
+
+  /* ── Cost calculator (§ Arithmetic) ────────────────── */
+  var cPlanners = document.getElementById('c-planners');
+  if (cPlanners) {
+    var cHours = document.getElementById('c-hours');
+    var cRate = document.getElementById('c-rate');
+    var WEEKS = 46, DAY_HOURS = 8, WORK_DAYS = 220, REVIEW = 11000;
+    var eur = function (n) { return '\u20ac' + Math.round(n).toLocaleString('en-GB'); };
+    var calcSummary = '';
+    var calc = function () {
+      var p = +cPlanners.value, h = +cHours.value, r = +cRate.value;
+      var days = p * h * WEEKS / DAY_HOURS;
+      var total = days * r;
+      var share = REVIEW / total * 100;
+      document.getElementById('c-planners-o').textContent = p;
+      document.getElementById('c-hours-o').textContent = h + ' h';
+      document.getElementById('c-rate-o').textContent = eur(r);
+      document.getElementById('c-total').textContent = eur(total);
+      document.getElementById('c-days').textContent = Math.round(days).toLocaleString('en-GB') + ' planner-days a year';
+      document.getElementById('c-fte').textContent = (days / WORK_DAYS).toFixed(1) + ' full-time planner' +
+        (days / WORK_DAYS >= 1.95 ? 's' : '') + ' who never plan' + (days / WORK_DAYS >= 1.95 ? '' : 's');
+      document.getElementById('c-even').textContent = share >= 100
+        ? 'At this scale a Standard Design Review (' + eur(REVIEW) + ') costs more than the planner time at stake \u2014 the case has to rest on stock, service or escalations instead.'
+        : 'A Standard Design Review (' + eur(REVIEW) + ') pays for itself if it gives back ' +
+          (share < 1 ? 'under 1' : Math.ceil(share)) + '% of that time.';
+      calcSummary = '[Our arithmetic] ' + p + (p === 1 ? ' planner ' : ' planners ') + '\u00d7 ' + h + ' h/week doubting the numbers, at ' +
+        eur(r) + ' per planner-day \u2248 ' + eur(total) + ' a year.';
+    };
+    [cPlanners, cHours, cRate].forEach(function (el) { el.addEventListener('input', calc); });
+    calc();
+
+    document.getElementById('c-send').addEventListener('click', function () {
+      var msg = document.getElementById('f-message');
+      var body = msg.value.replace(/\n*\[Our arithmetic\][^\n]*$/, '');
+      msg.value = (body ? body + '\n\n' : '') + calcSummary;
+      document.getElementById('contact').scrollIntoView();
+      msg.focus({ preventScroll: true });
+      msg.setSelectionRange(0, 0);
+    });
+  }
 })();
